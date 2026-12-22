@@ -204,7 +204,7 @@ Calaveras, San Antonio and San Andreas are not in CDEC, so they have no timeline
 
 | ID | Task | Who | Needs | Status |
 |---|---|---|---|---|
-| Q2 | [Record the review's todos and open decisions](tasks/Q2-review-todos.md) | capable | — | see task |
+| Q2 | [Record the review's todos and open decisions](tasks/Q2-review-todos.md) | capable | — | done on `task/Q2-review-todos`; awaiting review |
 | Q3 | CI gaps: the reservoir browser checks never run in CI (they need Edge and a GPU), and River Pulse browser failures do not stop a deploy. Run at least the video-tier journey checks in CI; decide which River Pulse checks should block | capable | — | open |
 | Q4 | Social previews: no page has `og:` tags, so shared links show no image. Add title, description and poster to the journey, atlas and river pages | small | — | open |
 | Q5 | Move the 21 MB Minecraft demo zip to a GitHub Release and link to it | small | [DEC2](decisions.md#dec2-where-does-minecraft-live) | waiting on decision |

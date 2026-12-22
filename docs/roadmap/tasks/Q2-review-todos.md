@@ -16,3 +16,9 @@ statements in the README and roadmap that no longer match the code.
 4. Add a [handoff](../../HANDOFF.md) entry.
 
 Checks: `node scripts/check-doc-links.mjs`.
+
+## Result
+- Status: done
+- Commit: 7af6f87
+- Checks: `node scripts/check-doc-links.mjs` → `Documentation links valid (152 Markdown files).`
+- Notes: every decision is open except DEC3, which records the existing D5 choice and asks whether to reopen it.
