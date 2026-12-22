@@ -54,7 +54,8 @@ interpretation. The full principle is in
   distance to the land from the three.js pass, so land and water meet exactly.
 - **Light** — three hand-tuned presets (Morning, Midday, Golden hour) set the sun, a Preetham
   sky with drifting clouds, fill light and haze.
-- **Quality** — the explorer opens at full quality and the visitor may lower it; the journey's
+- **Quality** — the explorer opens at full quality, steps down once if that is slow, and is otherwise the
+  visitor's to set; the journey's
   embedded view picks a tier from the GPU and adapts to hold ~30 fps. A chip shows the GPU in use and how to switch a laptop to its faster one.
 - **Everyone else** — browsers without WebGPU get the flyover video and the same facts.
 

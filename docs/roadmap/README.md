@@ -113,7 +113,7 @@ exact files and checks; "capable" needs design and visual judgment; "human" and 
 | D2 | [Pulgas Water Temple in the Crystal Springs scene](tasks/D2-pulgas-temple.md): the maintainer's model at its true place and scale, reflecting pool, cypress, canal | capable | W2 | merged (PR #10) |
 | D3 | [O'Shaughnessy Dam's drum-gate spillway in the Hetch Hetchy scene](tasks/D3-hetch-spillway.md): three drum gates, channel, arch under the road, run-out down the rock | capable | — | merged |
 | D4 | [Crystal Springs opens at midday; a glass-still reflecting pool](tasks/D4-crystal-midday-pool.md) | capable | D2 | merged (PR #11) |
-| D6 | [Step down once when Full is slow](tasks/D6-step-down.md) ([DEC3](decisions.md#dec3-what-quality-does-the-explorer-open-at)) | capable | D5 | open |
+| D6 | [Step down once when Full is slow](tasks/D6-step-down.md) ([DEC3](decisions.md#dec3-what-quality-does-the-explorer-open-at)) | capable | D5 | done on `task/D6-step-down`; needs a look on a slow GPU |
 | D5 | [The explorer opens at full quality; the visitor lowers it](tasks/D5-full-quality.md) | capable | — | merged (PR #12) |
 
 ## Track B — water at the bank

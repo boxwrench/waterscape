@@ -1,6 +1,6 @@
 // The explore page: controls, input and readouts around the engine (renderer/engine/).
 import { formatElevation, formatLatLon } from "./terrain.js";
-import { CHOICES, QualityGovernor, SlowWatch, TIER_NAMES, choiceWidth, forcedTier, startingLevel } from "./engine/quality.js";
+import { CHOICES, QualityGovernor, SlowWatch, StepDown, TIER_NAMES, choiceWidth, forcedTier, startingLevel } from "./engine/quality.js";
 import { loadBody, viewpoint } from "./engine/body.js";
 import { fly, viewRay } from "./engine/camera.js";
 import { createWaterscape } from "./engine/waterscape.js";
@@ -19,6 +19,9 @@ let body = null,
   governor = null,
   forced = null,
   slow = new SlowWatch(),
+  // Lowers the opening Full once if it is slow; `steppedDown` while its notice is up.
+  stepDown = new StepDown(false),
+  steppedDown = false,
   failed = false,
   last = 0,
   hover = null,
@@ -97,9 +100,19 @@ $("quality").onchange = () => {
   // A visitor's own choice wins over automatic quality and sets the shader tier and width.
   governor = null;
   if (diag.quality) diag.quality.auto = false;
+  stepDown.visitorChose();
+  steppedDown = false;
+  applyQuality();
+};
+function applyQuality() {
   if (ws && forced === null) ws.state.quality = CHOICES[$("quality").value].tier;
   slow.reset();
   ws?.resize(renderWidth());
+}
+$("backToFull").onclick = () => {
+  $("quality").value = "full";
+  $("quality").onchange();
+  updateGpu();
 };
 addEventListener("resize", () => ws?.resize(renderWidth()));
 function liveLabel() {
@@ -165,11 +178,14 @@ function updateGpu() {
   // Slow frames suggest a lower Quality (the embedded view adapts itself); Intel, a faster GPU.
   const slowTip = !embedded && diag.quality.struggling,
     integrated = vendor === "intel" || (!!governor && tier === 0);
-  $("slowTip").hidden = !slowTip;
-  $("integratedTip").hidden = !integrated;
-  $("gpuTip").hidden = tipDismissed() || !(slowTip || integrated);
+  $("steppedTip").hidden = !steppedDown;
+  $("slowTip").hidden = !slowTip || steppedDown;
+  $("integratedTip").hidden = !integrated || tipDismissed();
+  // The page changed something itself, so say so even to someone who dismissed the tips.
+  $("gpuTip").hidden = !steppedDown && (tipDismissed() || !(slowTip || integrated));
 }
 $("gpuTipDismiss").onclick = () => {
+  steppedDown = false;
   try {
     localStorage.setItem("waterscape.gpuTipDismissed", "1");
   } catch {}
@@ -259,6 +275,12 @@ async function frame(now) {
         }
       }
       const struggling = governor ? governor.struggling : slow.sample(diag.frameMs, performance.now());
+      const lower = stepDown.check($("quality").value, struggling);
+      if (lower) {
+        $("quality").value = lower;
+        steppedDown = true;
+        applyQuality();
+      }
       Object.assign(diag.quality, { tier: state.quality, width: ws.width, struggling });
       $("loading").hidden = true;
       $("status").textContent = state.playing ? liveLabel() : "PAUSED";
@@ -325,13 +347,17 @@ async function start() {
   };
   const vendor = ws.rt.describe().vendor;
   forced = forcedTier(q.get("quality"));
-  // The explorer opens at full quality at the window's resolution; the visitor may pick less.
+  // The explorer opens at full quality at the window's resolution; the visitor may pick less, and
+  // a slow device is lowered once.
   // A forced tier (?quality=low|medium|high) keeps its tier whatever width is chosen.
   if (embedded && forced === null) {
     governor = new QualityGovernor(startingLevel(vendor));
     ws.state.quality = governor.current.tier;
     $("quality").value = String(governor.current.width);
-  } else ws.state.quality = forced ?? CHOICES.full.tier;
+  } else {
+    ws.state.quality = forced ?? CHOICES.full.tier;
+    if (!embedded && forced === null && $("quality").value === "full") stepDown = new StepDown();
+  }
   diag.quality = { tier: ws.state.quality, width: renderWidth(), auto: !!governor, vendor, struggling: false };
   window.waterscapeLab = {
     ...ws.lab,

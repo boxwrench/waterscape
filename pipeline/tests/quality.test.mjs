@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CHOICES, LEVELS, QualityGovernor, SlowWatch, choiceWidth, forcedTier, startingLevel } from "../../renderer/engine/quality.js";
+import { CHOICES, LEVELS, QualityGovernor, SlowWatch, StepDown, choiceWidth, forcedTier, startingLevel } from "../../renderer/engine/quality.js";
 
 // Feed frames of `ms` duration back to back from `start` until `until`; return level changes.
 function run(gov, ms, start, until) {
@@ -75,4 +75,17 @@ test("slow watch: struggling after the settle and a full window over 60 ms, clea
   const ok = new SlowWatch();
   for (now = 0; now < 5000; now += 40) ok.sample(40, now);
   assert.equal(ok.struggling, false, "slow but not struggling");
+});
+
+test("step down: from the opening Full, once, and never after the visitor chose", () => {
+  const s = new StepDown();
+  assert.equal(s.check("full", false), null, "fast enough");
+  assert.equal(s.check("full", true), "1152");
+  assert.equal(s.check("full", true), null, "only once");
+  assert.ok(CHOICES["1152"].tier < CHOICES.full.tier);
+  const chosen = new StepDown();
+  chosen.visitorChose();
+  assert.equal(chosen.check("full", true), null);
+  assert.equal(new StepDown().check("1536", true), null, "only from Full");
+  assert.equal(new StepDown(false).check("full", true), null, "off for forced tiers and the embedded view");
 });

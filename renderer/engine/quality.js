@@ -70,6 +70,26 @@ export class SlowWatch {
   }
 }
 
+// The explorer opens at Full. If that is struggling, lower it to STEP_DOWN_TO once; after that, or
+// after any choice by the visitor, quality is theirs.
+export const STEP_DOWN_TO = "1152";
+export class StepDown {
+  constructor(enabled = true) {
+    this.armed = enabled;
+  }
+
+  visitorChose() {
+    this.armed = false;
+  }
+
+  // Returns the choice to switch to, or null.
+  check(choice, struggling) {
+    if (!this.armed || !struggling || choice !== "full") return null;
+    this.armed = false;
+    return STEP_DOWN_TO;
+  }
+}
+
 export class QualityGovernor {
   constructor(level) {
     this.level = level;
