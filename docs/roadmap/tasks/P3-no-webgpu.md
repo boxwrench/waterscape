@@ -21,3 +21,14 @@ explorer only where it can run, and make a direct link to it useful everywhere e
    removed. It needs no GPU, so it could run in CI; adding it there is part of Q3.
 
 Checks: unit tests, `npm run test:build`, `node scripts/verify-no-webgpu.mjs`.
+
+## Result
+- Status: done; the maintainer's look pending.
+- Commit: bf7e238
+- Checks:
+  - `node --test "pipeline/tests/*.test.mjs"` → `# pass 193`, `# fail 0`;
+  - `npm run test:build` → `Built experience pages and river assets valid.`;
+  - `node scripts/verify-no-webgpu.mjs` (Chrome, headless) → `No-WebGPU checks passed.`
+  - `npm test` not run: it needs Edge and a GPU.
+- Notes: the new script is not in CI or in AGENTS.md's command table; both are the maintainer's
+  to change (Q3). The start code in `explore.js` moved into `start()` unchanged.

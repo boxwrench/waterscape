@@ -128,7 +128,7 @@ exact files and checks; "capable" needs design and visual judgment; "human" and 
 | P1 | [Faster first scene and smoother stop transitions](tasks/P1-first-scene.md) | capable | L2 | merged and deployed as ab96848 |
 | P1b | Profile remaining engine initialization (~13 s locally); measure compilation/allocation/baking before deciding on renderer reuse | capable | P1c | open |
 | P1c | [Translate the kernels to WGSL at build time](tasks/P1c-prebuilt-kernels.md): the browser translates all 21 from CUDA on every engine start | capable | — | open |
-| P3 | [No dead end without WebGPU](tasks/P3-no-webgpu.md): "Fly around in 3D" is offered to every browser and opens an empty page with an error | capable | — | open |
+| P3 | [No dead end without WebGPU](tasks/P3-no-webgpu.md): "Fly around in 3D" is offered to every browser and opens an empty page with an error | capable | — | done on `task/P3-no-webgpu`; awaiting review |
 | P4 | Keep one engine between journey stops: each stop opens a new iframe and repeats the whole start. Measure with P1b first | capable | P1b | open |
 | P2 | Refine distant reflections while preserving the shallow-water foreground and current camera emphasis | capable | P1 | later; water-focused scope replaces tree-framing proposal |
 
