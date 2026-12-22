@@ -18,3 +18,11 @@ way back.
    that reports chosen frame times, so it needs no GPU.
 
 Checks: unit tests, `npm run test:build`, `node scripts/verify-step-down.mjs`.
+
+## Result
+- Status: done; a look on a genuinely slow GPU is pending.
+- Commit: ff35dde
+- Checks: unit tests → `# pass 196`, `# fail 0`; `npm run test:build` → `Built experience pages and river assets valid.`; `node scripts/verify-step-down.mjs` → `Step-down checks passed.`
+- Notes: the page check uses a stand-in engine, so real frame times were not tried. `npm test` not
+  run (Edge and a GPU needed); on a GPU slower than 60 ms at Full, its check that the explorer
+  stays at Full would now fail by design.
