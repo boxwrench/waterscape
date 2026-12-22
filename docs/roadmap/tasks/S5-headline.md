@@ -13,3 +13,9 @@
    Old design documents keep the earlier tagline as history.
 
 Checks: `npm run test:build`.
+
+## Result
+- Status: done
+- Commit: b6dbe05
+- Checks: `npm run test:build` → `Built experience pages and river assets valid.`
+- Notes: the comma and line break follow the old headline.
