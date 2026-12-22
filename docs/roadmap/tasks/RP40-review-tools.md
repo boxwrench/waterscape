@@ -15,3 +15,9 @@ light and "Hide title"; those stay for everyone, because visitors must be able t
 3. `scripts/verify-review-tools.mjs`: check both pages both ways. Needs no GPU.
 
 Checks: unit tests, `npm run test:build`, `node scripts/verify-review-tools.mjs`.
+
+## Result
+- Status: done; the maintainer's look pending.
+- Commit: 0337d14
+- Checks: unit tests → `# pass 195`, `# fail 0`; `npm run test:build` → `Built experience pages and river assets valid.`; `node scripts/verify-review-tools.mjs` → `Review tool checks passed.`
+- Notes: the browser check does not start the scenes. If the reservoir renderer fails on Tuolumne, the detailed reason now shows only with `?review=1`; the line under the views still says it is unavailable.
