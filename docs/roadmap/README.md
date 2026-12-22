@@ -26,10 +26,21 @@ merged into `main`. A human reviews and merges each `task/<id>` branch.
 
 ## Current priority
 
-Water is the visual focus; real reservoir data gives the journey meaning. P1 is deployed.
-D1 reservoir context comes first, then P1b startup profiling, then W1/W2 and T1/T2 sourced
-storage history. Preserve the shallow-water opening cameras. Landscape refinement and
-Ultra are secondary. Track dependencies still apply; storage history needs Crystal Springs.
+Water is the visual focus; real reservoir data gives the journey meaning. P1, D1 and W1–W4 are
+done. Order from the 2026-12-21 review ([Q2](tasks/Q2-review-todos.md)), until
+[DEC1](decisions.md#dec1-who-is-waterscape-for-first) says otherwise:
+
+1. **T1, T2** — sourced storage history for Crystal Springs and Hetch Hetchy. Nothing blocks them.
+2. **P3** — no dead end for visitors without WebGPU.
+3. **P1c, then P1b and P4** — startup: kernels translated at build time, then measure, then one
+   engine kept between stops.
+4. **S4** — the explorer on phones.
+5. **RP47** — the Eel quality pass.
+
+Preserve the shallow-water opening cameras. Landscape refinement and Ultra are secondary.
+
+**Waiting on the maintainer:** seven [open decisions](decisions.md). Do not start work that
+waits on one.
 
 ## Track RP: River Pulse
 
@@ -85,7 +96,7 @@ lines of work (suffix `b` marks the second).
 | RP52 | Tuolumne start: choose between Hetch Hetchy (the dam as start) and the upper meadows, source it, then author. The dam views already exist in the Poopenaut scene | capable | RP44 | open |
 | RP48 | **Tuolumne quality pass**: add an authored granite river-reach scene below the dam using the Sierra granite and reservoir rock materials; keep the valley and dam views as context | capable | RP36 helps | open |
 | RP39 | Fill the remaining planned slots, one per pass (San Joaquin and American), following Make a river | capable | RP31 docs | open |
-| RP40 | Hide or gate the Review tools & runtime cost control for visitors on Eel and Tuolumne (needs your call: it is your review workflow) | small | decision | open |
+| RP40 | Hide or gate the Review tools & runtime cost control for visitors on Eel and Tuolumne (needs your call: it is your review workflow) | small | [DEC6](decisions.md#dec6-do-visitors-see-the-review-tools) | waiting on decision |
 | RP41 | Measure GPU time and phone performance for Eel and Tuolumne (62 ms desktop at lowest tier with the dam context) | capable | none | open |
 | RP42 | Fix `scripts/verify-river-pulse.mjs` on Windows (static server path built from `URL.pathname`); predates RP31 | small | none | open |
 | RP43 | Eel water-to-shore contact and bluff silhouettes (remaining visual weaknesses from RP24-RP27) | capable | RP37 | open |
@@ -98,7 +109,7 @@ exact files and checks; "capable" needs design and visual judgment; "human" and 
 
 | ID | Task | Who | Needs | Status |
 |---|---|---|---|---|
-| D1 | [Put reservoir context around the water experience](tasks/D1-reservoir-context.md) | capable | P1 | complete on task/D1; awaiting review |
+| D1 | [Put reservoir context around the water experience](tasks/D1-reservoir-context.md) | capable | P1 | on `main` |
 | D2 | [Pulgas Water Temple in the Crystal Springs scene](tasks/D2-pulgas-temple.md): the maintainer's model at its true place and scale, reflecting pool, cypress, canal | capable | W2 | merged (PR #10) |
 | D3 | [O'Shaughnessy Dam's drum-gate spillway in the Hetch Hetchy scene](tasks/D3-hetch-spillway.md): three drum gates, channel, arch under the road, run-out down the rock | capable | — | merged |
 | D4 | [Crystal Springs opens at midday; a glass-still reflecting pool](tasks/D4-crystal-midday-pool.md) | capable | D2 | merged (PR #11) |
@@ -115,7 +126,10 @@ exact files and checks; "capable" needs design and visual judgment; "human" and 
 | ID | Task | Who | Needs | Status |
 |---|---|---|---|---|
 | P1 | [Faster first scene and smoother stop transitions](tasks/P1-first-scene.md) | capable | L2 | merged and deployed as ab96848 |
-| P1b | Profile remaining engine initialization (~13 s locally); measure compilation/allocation/baking before deciding on renderer reuse | capable | P1 | next after D1 |
+| P1b | Profile remaining engine initialization (~13 s locally); measure compilation/allocation/baking before deciding on renderer reuse | capable | P1c | open |
+| P1c | [Translate the kernels to WGSL at build time](tasks/P1c-prebuilt-kernels.md): the browser translates all 21 from CUDA on every engine start | capable | — | open |
+| P3 | [No dead end without WebGPU](tasks/P3-no-webgpu.md): "Fly around in 3D" is offered to every browser and opens an empty page with an error | capable | — | open |
+| P4 | Keep one engine between journey stops: each stop opens a new iframe and repeats the whole start. Measure with P1b first | capable | P1b | open |
 | P2 | Refine distant reflections while preserving the shallow-water foreground and current camera emphasis | capable | P1 | later; water-focused scope replaces tree-framing proposal |
 
 Keep GitHub Pages for P1. Measure before considering renderer reuse, compact geometry,
@@ -158,9 +172,9 @@ rules are the only source; worlds are built, never hand-edited. Minecraft Java 2
 
 | ID | Task | Who | Needs | Status |
 |---|---|---|---|---|
-| T1 | [Monthly storage from CDEC (`pipeline/storage.py`, `storage.json`)](tasks/T1-storage.md) | small | W2 | todo |
+| T1 | [Monthly storage from CDEC (`pipeline/storage.py`, `storage.json`)](tasks/T1-storage.md) | small | W2 (done) | **next**; ready to start. Hetch Hetchy exists now, so fetch `HTH` as well as `CRY` |
 | T2 | [Show storage on the journey card](tasks/T2-storage-card.md) | small | T1 | todo |
-| T3 | Water level above the lidar surface from storage (dam-line flood fill) | capable | T1 | later |
+| T3 | Water level above the lidar surface from storage (dam-line flood fill) | capable | T1, [DEC7](decisions.md#dec7-how-may-an-estimated-water-level-be-shown) | waiting on decision |
 
 CDEC reports monthly storage for Crystal Springs (station `CRY`) and Hetch Hetchy (`HTH`) only;
 Calaveras, San Antonio and San Andreas are not in CDEC, so they have no timeline yet.
@@ -171,6 +185,8 @@ Calaveras, San Antonio and San Andreas are not in CDEC, so they have no timeline
 |---|---|---|---|---|
 | S1 | [Remember light and season; share them by URL](tasks/S1-remember-scene.md) | small | — | todo |
 | S2 | Wind: strength and direction for waves and grass ([brief](capable-agent-briefs.md#s2-wind)) | capable | L1 | later |
+| S4 | Phones: touch can look around but not steer (only "Drift forward" moves), and the explorer's control and elevation panels overlap (noted in D5). Add a touch move control and collapse the panels | capable | — | open |
+| S5 | Replace the headline "Hydrology, simulated." on the explorer and its loading screen | small | [DEC5](decisions.md#dec5-what-replaces-hydrology-simulated) | waiting on decision |
 | S3 | Water clarity: clear ↔ turbid ([brief](capable-agent-briefs.md#s3-clarity)) | capable | — | todo |
 
 ## Track L — land that holds up up close
@@ -188,4 +204,10 @@ Calaveras, San Antonio and San Andreas are not in CDEC, so they have no timeline
 
 | ID | Task | Who | Needs | Status |
 |---|---|---|---|---|
+| Q2 | [Record the review's todos and open decisions](tasks/Q2-review-todos.md) | capable | — | see task |
+| Q3 | CI gaps: the reservoir browser checks never run in CI (they need Edge and a GPU), and River Pulse browser failures do not stop a deploy. Run at least the video-tier journey checks in CI; decide which River Pulse checks should block | capable | — | open |
+| Q4 | Social previews: no page has `og:` tags, so shared links show no image. Add title, description and poster to the journey, atlas and river pages | small | — | open |
+| Q5 | Move the 21 MB Minecraft demo zip to a GitHub Release and link to it | small | [DEC2](decisions.md#dec2-where-does-minecraft-live) | waiting on decision |
+| Q6 | Readable sources: many facts link to raw JSON queries. Link a page a person can read and keep the query beside it as provenance; needs a `story.json` field and a validator rule | capable | — | open |
+| Q7 | Automated tests for the Minecraft builders: "builds byte for byte the same" is claimed in handoffs but not tested. Start with a hash of a small built crop | capable | [DEC2](decisions.md#dec2-where-does-minecraft-live) | waiting on decision |
 | Q1 | [Build and smoke-test the native Windows host](tasks/Q1-native-build.md) | small | — | todo |

@@ -10,6 +10,7 @@ Landscape detail supports that experience. Do not move opening cameras to showca
 
 The roadmap broken into agent-sized tasks — including fully spelled-out tasks for small local
 models — is the [work queue](docs/roadmap/README.md); agents start with [`AGENTS.md`](AGENTS.md).
+Choices waiting on the maintainer are in [open decisions](docs/roadmap/decisions.md).
 
 ## Waterscape umbrella
 
@@ -90,7 +91,7 @@ never hand-edited. Tasks are [track MC](docs/roadmap/README.md#track-mc--playabl
 ## Next: water and reservoir context
 
 1. **D1 — Reservoir context around the water**
-   ([task](docs/roadmap/tasks/D1-reservoir-context.md)), complete on `task/D1` pending review:
+   ([task](docs/roadmap/tasks/D1-reservoir-context.md)), done:
    compact, sourced supply and capacity
    information, with other facts and an explanation of the scene in an expandable section.
    Clearly separate terrain/reference elevation from modeled underwater bed and waves.
@@ -99,9 +100,9 @@ never hand-edited. Tasks are [track MC](docs/roadmap/README.md#track-mc--playabl
 2. **P1b — Profile remaining startup time** — engine initialization still takes about 13 s
    locally. Measure compilation, allocation and baking before choosing caching or renderer
    reuse. Keep GitHub Pages until evidence supports a hosting change.
-3. **Crystal Springs and sourced storage history** — W1/W2 adds another real reservoir using
-   the existing biome and unlocks T1/T2. Keep recorded storage distinct from estimated water
-   levels; reconstruction remains T3.
+3. **Sourced storage history (next)** — Crystal Springs and Hetch Hetchy are built, so nothing
+   blocks T1/T2. Keep recorded storage distinct from estimated water levels; reconstruction
+   remains T3.
 4. **Water polish and further reservoirs** — refine distracting distant reflections while
    preserving the shallow-water foreground. Trees, grass refinement and Ultra are secondary.
 

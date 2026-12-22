@@ -3,6 +3,14 @@
 The current state of the project and where to pick up. Add a short entry at the top for each pass; when this grows past a
 few screens, move older entries to `docs/archive/`. History through RP30 is in [`archive/HANDOFF-through-RP30.md`](./archive/HANDOFF-through-RP30.md).
 
+## Project review: todos, open decisions and two fixes (2026-12-21, `task/Q2-review-todos`)
+
+An outside review became roadmap rows and seven [open decisions](./roadmap/decisions.md) for the
+maintainer; stale statements in the README and roadmap were corrected ([Q2](./roadmap/tasks/Q2-review-todos.md)).
+Two fixes follow on stacked branches: [P3](./roadmap/tasks/P3-no-webgpu.md) (`task/P3-no-webgpu`)
+and [P1c](./roadmap/tasks/P1c-prebuilt-kernels.md) (`task/P1c-prebuilt-kernels`). Next: the
+maintainer's decisions, `npm test` on a GPU for P1c, then T1/T2 storage history, which nothing blocks.
+
 ## Minecraft: Sunol Valley, two reservoirs in one world (2026-11-22, `task/MC8-sunol-valley`)
 
 [MC8](./roadmap/tasks/MC8-sunol-valley.md) builds one world from the Sunol Water Temple east across

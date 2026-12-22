@@ -54,8 +54,8 @@ interpretation. The full principle is in
   distance to the land from the three.js pass, so land and water meet exactly.
 - **Light** — three hand-tuned presets (Morning, Midday, Golden hour) set the sun, a Preetham
   sky with drifting clouds, fill light and haze.
-- **Quality** — the renderer picks a tier from the GPU and adapts tier and resolution to hold
-  ~30 fps; a chip shows the GPU in use and how to switch a laptop to its faster one.
+- **Quality** — the explorer opens at full quality and the visitor may lower it; the journey's
+  embedded view picks a tier from the GPU and adapts to hold ~30 fps. A chip shows the GPU in use and how to switch a laptop to its faster one.
 - **Everyone else** — browsers without WebGPU get the flyover video and the same facts.
 
 ## River Pulse
@@ -100,10 +100,11 @@ The full guide, with field references and examples, is
 
 The same water-body data can also become a world you walk and fly through in **Minecraft Java
 Edition**: the lidar terrain, shoreline, dam and river, the biome's rock and trees, and optionally
-mapped roads and buildings from OpenStreetMap, all in ordinary blocks. Three are built so far:
+mapped roads and buildings from OpenStreetMap, all in ordinary blocks. Four are built so far:
 Hetch Hetchy (a [demo world](experimental/minecraft/demo/README.md) of O'Shaughnessy Dam, the
-canyon below it and Kolana Rock), Calaveras, and Crystal Springs with the Pulgas Water Temple. Each
-is also a 3D web map you can explore in a browser, gathered under the **[HetchyCraft](https://hetchycraft.title22.org/)** front page
+canyon below it and Kolana Rock), Calaveras, Crystal Springs with the Pulgas Water Temple, and
+the Sunol Valley, which joins San Antonio and Calaveras in one world (its web map replaces the one
+for Calaveras alone). The 3D web maps you can explore in a browser are gathered under the **[HetchyCraft](https://hetchycraft.title22.org/)** front page
 ([how it is made](experimental/minecraft/map/README.md)).
 
 [![HetchyCraft: real reservoirs rebuilt block by block from public data, with a voxel model of Hetch Hetchy](previews/hetchycraft-front.png)](https://hetchycraft.title22.org/)
@@ -183,7 +184,7 @@ URL options: `?reservoir=<id>`, `?preset=morning|midday|golden`, `?quality=low|m
 | `renderer/land/` | three.js land pass: terrain mesh, depth → distance pack |
 | `renderer/water.cu` | All water simulation and image formation (CUDA, shared with the native host) |
 | `data/<id>/` | One folder per water body: `source.json` (inputs), terrain, cameras, story, land profile, flyover, poster |
-| `data/biomes/<biome>/` | Reusable assets per landscape type (`diablo-oak` today) |
+| `data/biomes/<biome>/` | Reusable assets per landscape type (`diablo-oak`, `peninsula-oak-fir`, `sierra-granite`) |
 | `data/tours/<tour>.json` | Journeys: ordered stops |
 | `pipeline/` | Builds and checks water bodies: `build.py`, `render-flyover.mjs`, `validate-bundles.mjs` |
 | `vendor/` | cuda-webshader and three.js, vendored (the site loads nothing from CDNs) |
@@ -206,7 +207,7 @@ checks (including river terrain and registry generation) require `numpy scipy Pi
 `npm test` additionally launches Edge for the reservoir browser suite; Windows Chrome/Edge
 are the primary live-3D targets.
 
-Serves itself, compiles all 20 CUDA kernels, validates every water body, biome and tour, and
+Serves itself, compiles all 21 CUDA kernels, validates every water body, biome and tour, and
 drives Edge through Playwright: FFT correctness, optics, zero readbacks in the frame loop,
 ripples, viewpoints, presets, resizing, quality tiers and the journey. Pipeline tests:
 `python -m pytest pipeline/tests -q`.
