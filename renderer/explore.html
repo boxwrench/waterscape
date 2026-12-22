@@ -136,6 +136,16 @@
       <a class="site" href="https://www.title22.org" target="_blank" rel="noopener">www.title22.org</a>
     </div>
     <div id="error" hidden></div>
+    <!-- Browsers without WebGPU: the flyover and the way to the facts, instead of an error. -->
+    <section id="fallback" aria-labelledby="fallbackName" hidden>
+      <video id="fallbackVideo" muted playsinline loop controls></video>
+      <div>
+        <p class="eyebrow">Flyover</p>
+        <h2 id="fallbackName"></h2>
+        <p>Flying around in live 3D needs WebGPU, which this browser or device does not offer. A current version of Chrome or Edge on a computer usually does.</p>
+        <a id="fallbackLink" href="../">See this reservoir and its facts →</a>
+      </div>
+    </section>
     <a
       class="credit"
       href="https://github.com/Aureliengmz/clearwater"

@@ -5,6 +5,7 @@ import { loadBody, viewpoint } from "./engine/body.js";
 import { fly, viewRay } from "./engine/camera.js";
 import { createWaterscape } from "./engine/waterscape.js";
 import { createMinimap } from "./minimap.js";
+import { liveCapable } from "../site/device.js";
 const $ = (id) => document.getElementById(id),
   canvas = $("water"),
   q = new URLSearchParams(location.search);
@@ -45,6 +46,26 @@ function fail(e) {
   $("loading").hidden = true;
   $("status").textContent = "UNAVAILABLE";
   if (embedded) parent.postMessage({ type: "waterscape:failed", reservoir: bodyId }, location.origin);
+}
+// Without WebGPU: the reservoir's flyover and a link to its stop in the journey. The embedded view
+// reports a failure instead, and the journey keeps its own video.
+async function showFallback() {
+  if (!/^[a-z0-9_]+$/.test(bodyId)) throw new Error(`Invalid water body id: ${bodyId}`);
+  const base = new URL(`../data/${bodyId}/`, import.meta.url),
+    r = await fetch(new URL("story.json", base));
+  if (!r.ok) throw new Error(`${r.status} story.json`);
+  const { name } = await r.json(),
+    video = $("fallbackVideo");
+  document.title = `${name} · Waterscape`;
+  $("fallbackName").textContent = name;
+  $("fallbackLink").href = `../#stop=${bodyId}`;
+  video.poster = new URL("poster.jpg", base).href;
+  video.src = new URL("flyover.mp4", base).href;
+  video.setAttribute("aria-label", `${name} from the air`);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) video.play().catch(() => {});
+  for (const id of ["panel", "survey", "gpu", "toggle", "loading"]) $(id).hidden = true;
+  diag.fallback = true;
+  $("fallback").hidden = false;
 }
 function labels() {
   $("energyValue").textContent = Number($("energy").value).toFixed(1);
@@ -283,7 +304,7 @@ $("capture").onclick = async () => {
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   });
 };
-try {
+async function start() {
   const progress = (text) => ($("loadText").textContent = text),
     bodyStarted = performance.now();
   body = await loadBody(bodyId, progress);
@@ -352,6 +373,9 @@ try {
   labels();
   ws.resize(renderWidth());
   requestAnimationFrame(frame);
+}
+try {
+  await (embedded || (await liveCapable()) ? start() : showFallback());
 } catch (e) {
   fail(e);
 }

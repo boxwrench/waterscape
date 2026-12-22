@@ -278,6 +278,7 @@ showFromHash();
 liveCapable().then((ok) => {
   capabilityKnown = true;
   $("explore").hidden = !ok;
+  $("fullControls").hidden = !ok; // the explorer needs WebGPU too
   if (ok && !state.live) {
     state.preferLive = true;
     enterLive();

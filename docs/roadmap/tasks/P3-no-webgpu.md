@@ -18,6 +18,6 @@ explorer only where it can run, and make a direct link to it useful everywhere e
    no unusable controls.
 3. A real failure on a browser that has WebGPU still shows the error: do not hide bugs.
 4. `scripts/verify-no-webgpu.mjs`: check both pages against `dist/` in Chromium with WebGPU
-   removed. It needs no GPU, so CI runs it.
+   removed. It needs no GPU, so it could run in CI; adding it there is part of Q3.
 
 Checks: unit tests, `npm run test:build`, `node scripts/verify-no-webgpu.mjs`.
