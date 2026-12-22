@@ -96,7 +96,7 @@ lines of work (suffix `b` marks the second).
 | RP52 | Tuolumne start: choose between Hetch Hetchy (the dam as start) and the upper meadows, source it, then author. The dam views already exist in the Poopenaut scene | capable | RP44 | open |
 | RP48 | **Tuolumne quality pass**: add an authored granite river-reach scene below the dam using the Sierra granite and reservoir rock materials; keep the valley and dam views as context | capable | RP36 helps | open |
 | RP39 | Fill the remaining planned slots, one per pass (San Joaquin and American), following Make a river | capable | RP31 docs | open |
-| RP40 | Hide or gate the Review tools & runtime cost control for visitors on Eel and Tuolumne (needs your call: it is your review workflow) | small | [DEC6](decisions.md#dec6-do-visitors-see-the-review-tools) | open |
+| RP40 | [Review tools only with `?review=1`](tasks/RP40-review-tools.md) on Eel and Tuolumne; pause and light stay for everyone | small | [DEC6](decisions.md#dec6-do-visitors-see-the-review-tools) | done on `task/RP40-review-tools`; awaiting review |
 | RP41 | Measure GPU time and phone performance for Eel and Tuolumne (62 ms desktop at lowest tier with the dam context) | capable | none | open |
 | RP42 | Fix `scripts/verify-river-pulse.mjs` on Windows (static server path built from `URL.pathname`); predates RP31 | small | none | open |
 | RP43 | Eel water-to-shore contact and bluff silhouettes (remaining visual weaknesses from RP24-RP27) | capable | RP37 | open |

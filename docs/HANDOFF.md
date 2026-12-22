@@ -167,5 +167,5 @@ The maintained queue, with owners and dependencies, is [Track RP in the roadmap]
 - **Shared chrome in code**: scene stylesheets still duplicate topbar, data card and view bar styling. Move one component into `ui/` whenever a scene's chrome is touched.
 - **Hacienda's data language** (live card, history chart, condition band) should reach Jenner (no daily series exists for its tidal gauge) and the
   terrain-only scenes only where their data supports it.
-- **Eel and Tuolumne** still show a small `Review tools & runtime cost` control to every visitor.
+- **Eel and Tuolumne** show their review tools only with `?review=1` (RP40).
 - **Tuolumne dam context** costs 62 ms per frame on desktop at the lowest quality tier (see `rivers/tuolumne_river/scenes/middle/poopenaut_valley/notes/`).

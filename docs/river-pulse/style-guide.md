@@ -80,7 +80,8 @@ Fidelity strings in `scene.json` use the same words.
 - Gutters: 40px on pages, 20px on phones. Touch targets are at least 44px.
 - The river home and the atlas are pages (scroll). Scene pages are full-viewport and fixed (no page scroll); long
   content goes in the evidence drawer.
-- Controls are discoverable but quiet. Developer controls such as `Review tools & runtime cost` collapse small and stay out of the way.
+- Controls are discoverable but quiet. Review and measuring controls are marked `data-review hidden` and shown only
+  with `?review=1` (`ui/review-tools.js`); controls that stop motion are always available.
 - Respect `prefers-reduced-motion`: freeze ripples, snap transitions, and say so in the control label.
 
 ## Thumbnails and imagery
