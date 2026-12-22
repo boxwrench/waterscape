@@ -36,7 +36,8 @@ HetchyCraft has its own site, audience and tools. Commits since 2026-11-01 have 
 **Recommendation:** its own repository. Either way, move the 21 MB demo zip to a GitHub Release.
 Removing it from past commits would rewrite history, so that is a separate choice.
 
-**Decision:** its own repository (2026-12-21). The split is MC9; the demo zip moves to a Release (Q5). Rewriting old commits was not decided.
+**Decision:** its own repository (2026-12-21). Moved to
+[HetchyCraft](https://github.com/boxwrench/hetchycraft) (MC9); the demo zip moves to a Release (Q5). Rewriting old commits was not decided.
 
 ## DEC3: What quality does the explorer open at?
 

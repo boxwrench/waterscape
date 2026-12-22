@@ -3,6 +3,13 @@
 The current state of the project and where to pick up. Add a short entry at the top for each pass; when this grows past a
 few screens, move older entries to `docs/archive/`. History through RP30 is in [`archive/HANDOFF-through-RP30.md`](./archive/HANDOFF-through-RP30.md).
 
+## Minecraft moved to HetchyCraft (2026-12-21, `task/MC9-minecraft-moved`)
+
+`experimental/minecraft/`, its MC task files and its history now live in
+[HetchyCraft](https://github.com/boxwrench/hetchycraft), which reads this repository's bundles from a
+checkout beside it. Calaveras and Crystal Springs build identically from there. Older entries below
+link to the new place. Removing the demo zip here does not shrink this repository's history.
+
 ## Project review: todos, decisions and five changes (2026-12-21, `task/Q2-review-todos`)
 
 An outside review became roadmap rows and seven [decisions](./roadmap/decisions.md), all settled
@@ -15,7 +22,7 @@ on a GPU, then T1/T2 storage history, which nothing blocks.
 
 ## Minecraft: Sunol Valley, two reservoirs in one world (2026-11-22, `task/MC8-sunol-valley`)
 
-[MC8](./roadmap/tasks/MC8-sunol-valley.md) builds one world from the Sunol Water Temple east across
+[MC8](https://github.com/boxwrench/hetchycraft/blob/main/docs/tasks/MC8-sunol-valley.md) builds one world from the Sunol Water Temple east across
 the Sunol Valley to San Antonio and Calaveras, 4 m per block across and 3 m up (Calaveras 27 blocks
 above San Antonio). `make_valley_terrain.py` blends 1 m lidar at the lakes into 10 m 3DEP and finds
 both lakes at their own levels (Calaveras's north arm is flattened 2.2 m lower in another survey and
@@ -75,17 +82,17 @@ needs the bundle rebuilt with the landmark's footprint, which would re-fetch the
 ## Minecraft: Calaveras, Crystal Springs, the Pulgas Water Temple and HetchyCraft (2026-11-21, `task/MC7-pulgas-temple`)
 
 Two more reservoirs are playable Minecraft worlds, built in one step by
-[`build_reservoir.py`](../experimental/minecraft/build_reservoir.py) from a site file (crop, scale,
-traced dam with sources) and a palette: Calaveras ([MC2](./roadmap/tasks/MC2-calaveras.md), earth
-dam, Diablo oak) and Crystal Springs ([MC6](./roadmap/tasks/MC6-crystal-springs.md), 1888 gravity
+[`build_reservoir.py`](https://github.com/boxwrench/hetchycraft/blob/main/build_reservoir.py) from a site file (crop, scale,
+traced dam with sources) and a palette: Calaveras ([MC2](https://github.com/boxwrench/hetchycraft/blob/main/docs/tasks/MC2-calaveras.md), earth
+dam, Diablo oak) and Crystal Springs ([MC6](https://github.com/boxwrench/hetchycraft/blob/main/docs/tasks/MC6-crystal-springs.md), 1888 gravity
 dam, Peninsula oak and Douglas-fir, the highway causeway the bundle lacks). Calaveras still builds
-byte for byte the same. [MC7](./roadmap/tasks/MC7-pulgas-temple.md) adds the Pulgas Water Temple to
+byte for byte the same. [MC7](https://github.com/boxwrench/hetchycraft/blob/main/docs/tasks/MC7-pulgas-temple.md) adds the Pulgas Water Temple to
 Crystal Springs through a site file `landmarks` list
-([`landmarks.py`](../experimental/minecraft/landmarks.py)): the temple from the maintainer's
+([`landmarks.py`](https://github.com/boxwrench/hetchycraft/blob/main/landmarks.py)): the temple from the maintainer's
 Blender model at 0.5 m per block, its pool, cypress and canal at 1 m per block, slid back along
 its axis to fit the bundle (about 139 m from its true spot). All three worlds are BlueMap web maps
 under a HetchyCraft front page with a voxel model per reservoir
-([`map/make_front.py`](../experimental/minecraft/map/README.md#front-page-several-reservoirs-on-one-site)),
+([`map/make_front.py`](https://github.com/boxwrench/hetchycraft/blob/main/map/README.md#front-page-several-reservoirs-on-one-site)),
 live on the maintainer's server. Branch `task/MC7-pulgas-temple` holds MC2, MC6 and MC7 (pushed, not
 merged). Next: the maintainer's in-game look at Calaveras and Crystal Springs; the causeway in the
 Crystal Springs bundle (the browser scene still runs the two lakes together); MC1 (one builder
@@ -98,15 +105,15 @@ playable Java maps (now 26.3) of any water body from its bundle, Hetch Hetchy fi
 upgrades that rebuild from the browser's own inputs: `rebuild_downstream.py` (canyon, gravity dam
 face, traced river, granite ground rules) and `osm_structures.py` (graded roads, dam parapets,
 axis-aligned buildings), on a shared `world_columns.py`. Superseded one-shot edits moved to
-`prototype/archive/`. The [experiment README](../experimental/minecraft/README.md) was rewritten
+`prototype/archive/`. The [experiment README](https://github.com/boxwrench/hetchycraft/blob/main/README.md) was rewritten
 around play, provenance and building, with a pinned install guide; the main README has a
 Minecraft section. Checked offline only. Next: in-game acceptance (MC0b), refresh the demo zip,
 then the one-command builder (MC1). The demo zip is still the earlier version.
 
 ## Experimental Minecraft workflow (2026-11-18)
 
-Added an [experimental Minecraft Java workflow](../experimental/minecraft/README.md), agent
-instructions and Hetch Hetchy prototype scripts. The [dam demo](../experimental/minecraft/demo/README.md)
+Added an [experimental Minecraft Java workflow](https://github.com/boxwrench/hetchycraft/blob/main/README.md), agent
+instructions and Hetch Hetchy prototype scripts. The [dam demo](https://github.com/boxwrench/hetchycraft/blob/main/demo/README.md)
 is a curated archive with a downstream granite treatment, the visually identified slope removed,
 an illustrative plunge pool and mapped OSM roads and building shells. Block transitions, pool
 connectivity and heightmaps were verified offline, but the edited demo still needs an in-game

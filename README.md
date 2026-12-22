@@ -8,7 +8,7 @@ A curated [Waterscape resource library](resources/README.md) tracks useful web g
 simulation, rendering and visual-development references, including the upstream licence
 status for each resource.
 
-An [experimental Minecraft Java workflow](experimental/minecraft/README.md) explores converting
+A companion project, [HetchyCraft](https://github.com/boxwrench/hetchycraft), explores converting
 Waterscape terrain and reservoir settings into playable block landscapes.
 
 Working on this with a coding agent? Start at [Agents: start here](#agents-start-here).
@@ -97,38 +97,17 @@ Any US lake, reservoir or pond with 3DEP lidar coverage can become a stop:
 The full guide, with field references and examples, is
 [docs/make-a-waterscape.md](docs/make-a-waterscape.md).
 
-## Playable Minecraft maps (experimental)
+## Playable Minecraft maps: HetchyCraft
 
-The same water-body data can also become a world you walk and fly through in **Minecraft Java
-Edition**: the lidar terrain, shoreline, dam and river, the biome's rock and trees, and optionally
-mapped roads and buildings from OpenStreetMap, all in ordinary blocks. Four are built so far:
-Hetch Hetchy (a [demo world](experimental/minecraft/demo/README.md) of O'Shaughnessy Dam, the
-canyon below it and Kolana Rock), Calaveras, Crystal Springs with the Pulgas Water Temple, and
-the Sunol Valley, which joins San Antonio and Calaveras in one world (its web map replaces the one
-for Calaveras alone). The 3D web maps you can explore in a browser are gathered under the **[HetchyCraft](https://hetchycraft.title22.org/)** front page
-([how it is made](experimental/minecraft/map/README.md)).
+The same water-body data also becomes worlds you walk and fly through in **Minecraft Java Edition**.
+That work has its own repository, **[HetchyCraft](https://github.com/boxwrench/hetchycraft)**, which
+reads this repository's `data/<id>/` bundles: install guide, server, build scripts and web maps are
+there. Explore the maps in a browser at [hetchycraft.title22.org](https://hetchycraft.title22.org/).
 
 [![HetchyCraft: real reservoirs rebuilt block by block from public data, with a voxel model of Hetch Hetchy](previews/hetchycraft-front.png)](https://hetchycraft.title22.org/)
 
-**Play it on the server:** in Minecraft Java 26.3 choose Multiplayer → Add Server and enter
-`dedication-care.tun.ply.gg`. The server is whitelisted: try to join once, then ask the maintainer
-to approve your username. A plain 26.3 game is enough; Bedrock (consoles, phones, the Microsoft
-Store edition) cannot join.
-
-- **Version:** Minecraft Java **26.3**, the current release, with Fabric Loader 0.20.1 for the
-  optional mods. Opening a world in a newer release upgrades that copy one way, so keep a copy
-  before trying one. Mods are optional; Distant Horizons gives the long views. The
-  [install guide](experimental/minecraft/README.md#install-guide-linux-and-windows) covers Linux
-  and Windows, mod versions and a first run.
-- **Scale:** Hetch Hetchy is about 2 m per block across and 4 m per block up, so its mountains
-  are vertically compressed and its buildings use playable height; Calaveras and Crystal Springs
-  are 4 m per block on every axis, with the Pulgas Water Temple enlarged for detail. Terrain, water, dam and mapped features come from
-  the data; block choices, trees, the lake bed and building looks are illustrative.
-- **Status:** a working prototype. Calaveras and Crystal Springs are built in one step from a site
-  file (crop, scale, a dam traced from public imagery) by `build_reservoir.py`; a builder that
-  needs no hand-traced dam, and a guide, are still to come in
-  [track MC](docs/roadmap/README.md#track-mc--playable-minecraft-maps).
-  Start with the [experiment's README](experimental/minecraft/README.md).
+Changing a bundle's files or `pipeline/geo.py` and `pipeline/dem.py` can change those worlds;
+HetchyCraft's `tests/check_builds.py` shows whether it did.
 
 ## Agents: start here
 
@@ -141,8 +120,8 @@ Store edition) cannot join.
    rather than work around it.
 3. **Read the guide for your area:** [Making Water Visible](docs/making-water-visible.md) before
    adding a data source, scientific claim or visual binding; [docs/river-pulse/](docs/river-pulse/README.md)
-   for any River Pulse work; the Minecraft README's
-   [agent section](experimental/minecraft/README.md#agents-start-here) for playable maps.
+   for any River Pulse work; HetchyCraft's
+   [agent section](https://github.com/boxwrench/hetchycraft/blob/main/README.md#agents-start-here) for playable maps.
 4. **Run every check the task lists**, read the output, and append a **Result** to the task file.
 
 ## Run locally
@@ -190,7 +169,6 @@ URL options: `?reservoir=<id>`, `?preset=morning|midday|golden`, `?quality=low|m
 | `pipeline/` | Builds and checks water bodies: `build.py`, `render-flyover.mjs`, `validate-bundles.mjs` |
 | `vendor/` | cuda-webshader and three.js, vendored (the site loads nothing from CDNs) |
 | `Native/` | Optional native Windows CUDA host (developer tool) |
-| `experimental/minecraft/` | Playable Minecraft Java maps from water-body data: install guide, scripts, Hetch Hetchy demo |
 | `docs/` | [Architecture](docs/architecture.md), [make a waterscape](docs/make-a-waterscape.md), design history; see also the [roadmap](ROADMAP.md) |
 
 ## Tests

@@ -148,27 +148,9 @@ versioned long-lived asset caching or a different host.
 
 ## Track MC — playable Minecraft maps
 
-Make a Minecraft Java map of any water body from its `data/<id>/` bundle, as an optional
-companion to the browser version. Read [experimental/minecraft/README.md](../../experimental/minecraft/README.md)
-and its [AGENTS.md](../../experimental/minecraft/AGENTS.md) first. The bundle and the browser's
-rules are the only source; worlds are built, never hand-edited. Minecraft Java 26.3 (the current release); scripts read and write 26.2 and 26.3 chunks.
-
-| ID | Task | Who | Needs | Status |
-|---|---|---|---|---|
-| MC0 | Canyon below the dam rebuilt from Waterscape inputs; graded OSM roads, dam parapets, buildings (`rebuild_downstream.py`, `osm_structures.py`) | capable | — | done on `task/minecraft-accuracy`; checked offline, awaiting in-game acceptance |
-| MC0b | In-game acceptance of the Hetch Hetchy world, then refresh the curated demo zip | human | MC0 | accepted in game 2026-11-18 ("really good"); server runs it (26.3, public via playit); demo zip refresh open |
-| MC0c | Photo-informed detail for Hetch Hetchy from the maintainer's photos and map | capable | MC0b | started: boat ramp and fishing dock at the south-shore cove, Wapama trail tunnel from the dam (`add_ramp.py`, `add_tunnel.py`); dam outlets, spillway, buildings and rock colour open |
-| MC0d | Look and life: Sierra biome colours (datapack), a resource pack painted from code (black bear, mountain lion, rainbow trout, hikers, granite, ponderosa pine, black oak), area-appropriate wildlife and hikers ([`pack/`](../../experimental/minecraft/pack/README.md), `plan_animals.py`) | capable | MC0b | built and checked on a test server 2026-11-18; awaiting the maintainer's look in game, then hosting the pack and going live |
-| MC0e | Web map: a world as a 3D browser map anyone can explore without Minecraft (BlueMap, lit with Chunky, a description panel and a first-person button; [`map/`](../../experimental/minecraft/map/README.md)) | capable | MC0b | built and accepted by the maintainer 2026-11-19; hosting on the maintainer's own Caddy server next |
-| MC1 | [One builder: a fresh world from `data/<id>/`](tasks/MC1-minecraft-builder.md) | capable | MC0 merged | open |
-| MC2 | [Calaveras Reservoir as a Minecraft world](tasks/MC2-calaveras.md): Diablo oak palette, dam from a site file, browser tree placement | capable | Calaveras bundle; dam traced into the site file | repaired on `task/MC2-calaveras`; web map live on the maintainer's server |
-| MC3 | "Make a playable map" section in `docs/make-a-waterscape.md`; link from the README | capable | MC1 | open |
-| MC4 | Sharing: a private, whitelisted Fabric server for a few players (setup notes from the Hetch Hetchy server) | small | MC1 | open |
-| MC9 | Move Minecraft to its own repository ([DEC2](decisions.md#dec2-where-does-minecraft-live)). List first what it reads from here (`data/<id>/`, biome files, pipeline modules, the temple mesh) and how it will get them; keep links and the server notes working | capable | Q7 | open; the maintainer creates the repository |
-| MC5 | Rivers: a River Pulse place as a map; its data differs from reservoir bundles | capable | MC2 | later |
-| MC6 | [Crystal Springs Reservoir as a Minecraft world](tasks/MC6-crystal-springs.md): Peninsula oak and Douglas-fir palette, gravity dam from a site file, web map | capable | MC2; Crystal Springs bundle; dam traced into the site file | built on `task/MC6-crystal-springs`; web map live on the maintainer's server; in-game acceptance pending |
-| MC7 | [Pulgas Water Temple in the Crystal Springs world](tasks/MC7-pulgas-temple.md): temple from the maintainer's model at 0.5 m per block, reflecting pool, cypress and canal at 1 m per block | capable | MC6 | built on `task/MC7-pulgas-temple`; web map live on the maintainer's server; in-game acceptance pending |
-| MC8 | [Sunol Valley: San Antonio and Calaveras in one Minecraft world](tasks/MC8-sunol-valley.md): lidar at both lakes, Alameda Creek between them, both dams, placeholders for the Sunol Water Temple, the treatment plant and the chloramination facility, roads and trails | capable | MC2; San Antonio and Calaveras bundles | built on `task/MC8-sunol-valley`; rebuilt after the first in-game look (roads, the facility, empty outside the map); second look pending |
+Moved to [HetchyCraft](https://github.com/boxwrench/hetchycraft) with its task files
+([roadmap](https://github.com/boxwrench/hetchycraft/blob/main/docs/roadmap.md)). MC9, the move, is done on
+`task/MC9-minecraft-moved`: merge it only after HetchyCraft is pushed and its demo release is published.
 
 ## Track T — water level and timeline
 
@@ -209,7 +191,7 @@ Calaveras, San Antonio and San Andreas are not in CDEC, so they have no timeline
 | Q2 | [Record the review's todos and open decisions](tasks/Q2-review-todos.md) | capable | — | done on `task/Q2-review-todos`; awaiting review |
 | Q3 | CI gaps: the reservoir browser checks never run in CI (they need Edge and a GPU), and River Pulse browser failures do not stop a deploy. Run at least the video-tier journey checks in CI; decide which River Pulse checks should block | capable | — | open |
 | Q4 | Social previews: no page has `og:` tags, so shared links show no image. Add title, description and poster to the journey, atlas and river pages | small | — | open |
-| Q5 | Move the 21 MB Minecraft demo zip to a GitHub Release and link to it | small | [DEC2](decisions.md#dec2-where-does-minecraft-live) | ready; the maintainer creates the Release |
+| Q5 | Move the 21 MB Minecraft demo zip to a [HetchyCraft release](https://github.com/boxwrench/hetchycraft/releases) | small | [DEC2](decisions.md#dec2-where-does-minecraft-live) | removed here on `task/MC9-minecraft-moved`; the maintainer publishes the release |
 | Q6 | Readable sources: many facts link to raw JSON queries. Link a page a person can read and keep the query beside it as provenance; needs a `story.json` field and a validator rule | capable | — | open |
-| Q7 | Automated tests for the Minecraft builders: "builds byte for byte the same" is claimed in handoffs but not tested. Start with a hash of a small built crop. Do it before the split, so the move can be checked | capable | — | open |
+| Q7 | Automated tests for the Minecraft builders | capable | — | done in HetchyCraft: [`tests/check_builds.py`](https://github.com/boxwrench/hetchycraft/blob/main/tests/check_builds.py) |
 | Q1 | [Build and smoke-test the native Windows host](tasks/Q1-native-build.md) | small | — | todo |

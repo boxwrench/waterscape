@@ -1,7 +1,7 @@
 # D3: O'Shaughnessy Dam's drum-gate spillway in the Hetch Hetchy scene
 
 **Who:** capable · **Needs:** the Hetch Hetchy bundle, the Minecraft spillway (PR #8,
-`experimental/minecraft/prototype/add_spillway.py`) for the layout and the maintainer's
+`prototype/add_spillway.py`, now in [HetchyCraft](https://github.com/boxwrench/hetchycraft)) for the layout and the maintainer's
 corrections · **Branch:** `task/D3-hetch-spillway`
 
 ## Goal
