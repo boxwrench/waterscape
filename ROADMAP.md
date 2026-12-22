@@ -10,7 +10,7 @@ Landscape detail supports that experience. Do not move opening cameras to showca
 
 The roadmap broken into agent-sized tasks — including fully spelled-out tasks for small local
 models — is the [work queue](docs/roadmap/README.md); agents start with [`AGENTS.md`](AGENTS.md).
-Choices waiting on the maintainer are in [open decisions](docs/roadmap/decisions.md).
+The maintainer's choices behind the order are in [decisions](docs/roadmap/decisions.md).
 
 ## Waterscape umbrella
 

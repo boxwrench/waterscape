@@ -3,13 +3,15 @@
 The current state of the project and where to pick up. Add a short entry at the top for each pass; when this grows past a
 few screens, move older entries to `docs/archive/`. History through RP30 is in [`archive/HANDOFF-through-RP30.md`](./archive/HANDOFF-through-RP30.md).
 
-## Project review: todos, open decisions and two fixes (2026-12-21, `task/Q2-review-todos`)
+## Project review: todos, decisions and five changes (2026-12-21, `task/Q2-review-todos`)
 
-An outside review became roadmap rows and seven [open decisions](./roadmap/decisions.md) for the
-maintainer; stale statements in the README and roadmap were corrected ([Q2](./roadmap/tasks/Q2-review-todos.md)).
-Two fixes follow on stacked branches: [P3](./roadmap/tasks/P3-no-webgpu.md) (`task/P3-no-webgpu`)
-and [P1c](./roadmap/tasks/P1c-prebuilt-kernels.md) (`task/P1c-prebuilt-kernels`). Next: the
-maintainer's decisions, `npm test` on a GPU for P1c, then T1/T2 storage history, which nothing blocks.
+An outside review became roadmap rows and seven [decisions](./roadmap/decisions.md), all settled
+by the maintainer the same day; stale statements in the README and roadmap were corrected ([Q2](./roadmap/tasks/Q2-review-todos.md)).
+Changes follow on stacked branches, one per task: [P3](./roadmap/tasks/P3-no-webgpu.md) (`task/P3-no-webgpu`)
+and [P1c](./roadmap/tasks/P1c-prebuilt-kernels.md) (`task/P1c-prebuilt-kernels`),
+[S5](./roadmap/tasks/S5-headline.md) (the headline), [RP40](./roadmap/tasks/RP40-review-tools.md) (review tools
+behind `?review=1`) and [D6](./roadmap/tasks/D6-step-down.md) (`task/D6-step-down`, which holds them all). Next: `npm test`
+on a GPU, then T1/T2 storage history, which nothing blocks.
 
 ## Minecraft: Sunol Valley, two reservoirs in one world (2026-11-22, `task/MC8-sunol-valley`)
 
