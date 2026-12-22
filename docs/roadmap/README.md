@@ -188,7 +188,7 @@ Calaveras, San Antonio and San Andreas are not in CDEC, so they have no timeline
 | S1 | [Remember light and season; share them by URL](tasks/S1-remember-scene.md) | small | — | todo |
 | S2 | Wind: strength and direction for waves and grass ([brief](capable-agent-briefs.md#s2-wind)) | capable | L1 | later |
 | S4 | Phones: touch can look around but not steer (only "Drift forward" moves), and the explorer's control and elevation panels overlap (noted in D5). Add a touch move control and collapse the panels | capable | — | open |
-| S5 | Replace the headline "Hydrology, simulated." on the explorer and its loading screen | small | [DEC5](decisions.md#dec5-what-replaces-hydrology-simulated) | open |
+| S5 | [Replace the headline](tasks/S5-headline.md) "Hydrology, simulated." with "Our water, simulated." on the explorer and its loading screen | small | [DEC5](decisions.md#dec5-what-replaces-hydrology-simulated) | done on `task/S5-headline`; awaiting review |
 | S3 | Water clarity: clear ↔ turbid ([brief](capable-agent-briefs.md#s3-clarity)) | capable | — | todo |
 
 ## Track L — land that holds up up close
