@@ -6,6 +6,7 @@ import { GpuRuntime } from "../../vendor/cuda-webshader/runtime/runtime.js";
 import { PRESETS, choosePreset, presetBuffer } from "./presets.js";
 import { effectivePreset, landLook } from "./look.js";
 import { createLandPass } from "../land/scene.js";
+import { loadKernels } from "./kernels.js";
 
 const WG = [32, 32, 3],
   RG = [32, 32, 1];
@@ -84,7 +85,7 @@ export async function createWaterscape(
     pendingWidth = null,
     locked = false;
 
-  const source = await (await fetch(new URL("../water.cu", import.meta.url))).text(),
+  const kernels = await loadKernels(),
     terrainCells = rt.createBuffer(terrain.gpuCells()),
     lightBuf = rt.createBuffer(52 * 4),
     look = landLook(body.land, body.biome),
@@ -120,14 +121,9 @@ export async function createWaterscape(
   setPreset(null);
 
 
-  for (const name of [...source.matchAll(/__global__ void (\w+)/g)].map((m) => m[1])) {
+  for (const { name, args } of kernels) {
     onProgress(`Compiling ${name.replaceAll("_", " ")}…`);
-    k[name] = await rt.kernel(source, {
-      entry: name,
-      workgroupSize: ["spectrum_rows", "spectrum_norm", "lens_rows"].includes(name)
-        ? [64, 1, 1]
-        : [8, 8, 1],
-    });
+    k[name] = await rt.kernel(...args);
   }
   // Land from three.js on our device; if it cannot start, keep the traced land.
   try {

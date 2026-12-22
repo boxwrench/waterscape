@@ -79,6 +79,7 @@ origin at the water's centroid; `terrain.json` records the UTM zone and origin.
 | Module | Interface |
 |---|---|
 | `waterscape.js` | `createWaterscape(canvas, body, { onError, onProgress, time, playing })` → `{ rt, state, settings, diag, lab, setPreset(name), step(dt), resize(width), tap(sx, sy), width, height, locked }` |
+| `kernels.js` | `loadKernels()`: the kernels of `water.cu`, translated in the browser in development; `scripts/build-kernels.mjs` translates them at build time for the site |
 | `body.js` | `loadBody(id)`, `viewpoint(body, name)` |
 | `camera.js` | `viewRay` (matches the shader's `ray()`), `fly(state, input, dt, terrain)`, `altitudeFactor`, `terrainClearance` |
 | `quality.js` | Quality ladder (tier × width), `QualityGovernor`, `startingLevel(vendor)`, `forcedTier` |

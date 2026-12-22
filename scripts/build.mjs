@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { validateRiverPackages } from "../pipeline/validate-river-packages.mjs";
+import { buildKernels } from "./build-kernels.mjs";
 const root = path.resolve(import.meta.dirname, ".."),
   out = path.join(root, "dist");
 await validateRiverPackages(root);
@@ -96,6 +97,8 @@ for (const file of [
   await mkdir(path.dirname(path.join(out, relative)), { recursive: true });
   await cp(file, path.join(out, relative));
 }
+// Replaces the copied kernels.js with one that loads WGSL translated here.
+await buildKernels(out);
 // Waterscape reservoir bundles ship whole; the uncompressed native twin never does.
 await cp(path.join(root, "data"), path.join(out, "data"), {
   recursive: true,
